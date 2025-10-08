@@ -1,0 +1,30 @@
+class BubbleSorter:
+    def __init__(self, data):
+        self.data = data # ตัวแปรเก็บข้อมูล (list)
+
+    def display(self):
+        print("Current data:", self.data)
+
+    def sort(self):
+        n = len(self.data)
+        # วน loop ทั้งหมด n รอบ (bubble sort)
+        for i in range(n - 1):
+            for j in range(n - i - 1):
+                if self.data[j] > self.data[j + 1]:
+                    # สลับตำแหน่ง
+                    self.data[j], self.data[j + 1] = self.data[j + 1], self.data[j]
+            print(f"After round {i + 1}: {self.data}") # แสดงผลแต่ละรอบ
+
+
+# โปรแกรมทดสอบ
+if __name__ == "__main__":
+    nums = [64, 34, 25, 12, 22, 11, 90]
+    sorter = BubbleSorter(nums)
+
+    print("Before sorting:")
+    sorter.display()
+
+    sorter.sort()
+
+    print("After sorting:")
+    sorter.display()
